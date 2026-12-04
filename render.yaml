@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: solagent-solana
+    runtime: python
+    buildCommand: echo ready
+    startCommand: python server.py
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false

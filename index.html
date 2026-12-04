@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolAgent — Autonomous Solana Research & Signal Agent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #050814 60%, #07191a 100%);
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .panel {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #14f195, #38bdf8);
+      color: #050814;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased pb-16">
+  <header class="sticky top-0 z-30 panel border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center font-black text-slate-950 text-lg">
+          🤖
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight leading-none">SolAgent</h1>
+          <p class="text-[11px] text-slate-400 mt-0.5">Autonomous Solana Research &amp; Signal Agent • CoinGecko API × Solana RPC × Jupiter</p>
+        </div>
+      </div>
+
+      <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-xs font-semibold">
+        6 MCP-Ready Tools Active
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+    <!-- Nav -->
+    <nav class="panel rounded-2xl p-1.5 grid grid-cols-3 gap-1.5 text-xs sm:text-sm">
+      <button data-tab="mission" class="tab-btn tab-active py-2.5 rounded-xl transition">🚀 Agent Mission Control</button>
+      <button data-tab="watchdog" class="tab-btn py-2.5 rounded-xl text-slate-300 hover:bg-white/5 transition">🛡️ Autonomous Watchdog</button>
+      <button data-tab="tools" class="tab-btn py-2.5 rounded-xl text-slate-300 hover:bg-white/5 transition">🧰 Tool Registry (MCP)</button>
+    </nav>
+
+    <!-- TAB 1: AGENT MISSION CONTROL -->
+    <section id="tab-mission" class="space-y-4">
+      <div class="panel rounded-2xl p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold">Give SolAgent an Autonomous Mission</h2>
+          <p class="text-xs text-slate-400">The agent plans tool calls across CoinGecko Analyst API, Solana Mainnet RPC, and Jupiter Quote API, then outputs a verified verdict.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="missionInput" type="text"
+            value="Find the safest trending Solana token with strong liquidity and verify exit liquidity"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          <button id="runAgentBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-sm hover:opacity-90 transition">
+            ▶ Run Agent
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span class="text-slate-400 py-1">Quick missions:</span>
+          <button class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" data-prompt="Find the safest trending Solana token with strong liquidity and verify exit liquidity">🔍 Audit Trending Pools</button>
+          <button class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" data-prompt="Scan new Solana pools for 1h momentum breakouts and check exit liquidity">⚡ Scan New Breakouts</button>
+          <button class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" data-prompt="Give me a live Solana macro and ecosystem market brief">🌐 Ecosystem Brief</button>
+          <button class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" data-prompt="Audit wallet 86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY and benchmark portfolio">🎒 Audit Toly Wallet</button>
+        </div>
+      </div>
+
+      <!-- Verdict + Execution Trace -->
+      <div id="agentOutput" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: AUTONOMOUS WATCHDOG -->
+    <section id="tab-watchdog" class="hidden space-y-4">
+      <div class="panel rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">Autonomous Pool Watchdog</h2>
+            <p class="text-xs text-slate-400">Continuously classifies live CoinGecko Solana pools into PASS / WATCH / REJECT based on liquidity and buyer pressure.</p>
+          </div>
+          <button id="refreshWatchdogBtn" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold">↻ Scan Now</button>
+        </div>
+        <div id="watchdogList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MCP TOOL REGISTRY -->
+    <section id="tab-tools" class="hidden space-y-4">
+      <div class="panel rounded-2xl p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold">Agent Tool Schema Registry</h2>
+          <p class="text-xs text-slate-400">Structured tools exposed at <code class="text-emerald-300">/api/agent/tools</code> for autonomous execution.</p>
+        </div>
+        <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
